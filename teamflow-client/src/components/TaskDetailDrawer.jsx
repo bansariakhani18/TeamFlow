@@ -398,10 +398,10 @@ export const TaskDetailDrawer = ({
         />
 
         {/* Slide-Over Drawer Container */}
-        <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-          <aside className="w-screen max-w-xl bg-[#F4F3EF] shadow-2xl flex flex-col border-l border-stone-200/80 animate-in slide-in-from-right duration-300">
+        <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
+          <aside className="w-screen max-w-full sm:max-w-xl bg-[#F4F3EF] shadow-2xl flex flex-col border-l border-stone-200/80 animate-in slide-in-from-right duration-300">
             {/* Header */}
-            <div className="px-6 py-5 bg-white border-b border-stone-200/80 flex items-start justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 bg-white border-b border-stone-200/80 flex items-start justify-between gap-3 sm:gap-4">
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <StatusBadge status={task.status} />
@@ -413,7 +413,7 @@ export const TaskDetailDrawer = ({
                     </span>
                   )}
                 </div>
-                <h2 className="text-xl font-bold text-stone-900 tracking-tight truncate">
+                <h2 className="text-lg sm:text-xl font-bold text-stone-900 tracking-tight break-words [overflow-wrap:anywhere]">
                   {task.title}
                 </h2>
               </div>

@@ -201,25 +201,25 @@ export const KanbanBoardPage = () => {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Top Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
-          <div>
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-[#E8F2EC] text-[#2D5A40] rounded-lg">
+              <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-[#E8F2EC] text-[#2D5A40] rounded-lg shrink-0">
                 Module 2
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-stone-900 tracking-tight break-words [overflow-wrap:anywhere]">
                 {project?.name || 'Task & Kanban Board'}
               </h1>
             </div>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-xs sm:text-sm text-stone-600 break-words [overflow-wrap:anywhere]">
               {project?.description || 'Manage tasks, assign team members, and navigate the Kanban workflow.'}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
             <button
               onClick={() => fetchData()}
               title="Refresh Tasks"
-              className="p-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-600 transition-colors shadow-xs"
+              className="p-2 sm:p-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-600 transition-colors shadow-xs"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -237,7 +237,7 @@ export const KanbanBoardPage = () => {
 
             <button
               onClick={() => handleOpenCreate('todo')}
-              className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#4E8765] hover:bg-[#3B6B50] rounded-xl shadow-sm transition-all"
+              className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#4E8765] hover:bg-[#3B6B50] rounded-xl shadow-sm transition-all"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
@@ -337,18 +337,19 @@ export const KanbanBoardPage = () => {
         ) : error ? (
           <ErrorMessage message={error} onRetry={fetchData} className="my-8" />
         ) : (
-          /* 4 Kanban Columns Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          /* 4 Kanban Columns: horizontally scrollable with snap on mobile, grid on md+ */
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 md:grid md:grid-cols-4 md:overflow-x-visible md:pb-0">
             {KANBAN_COLUMNS.map((col) => (
-              <KanbanColumn
-                key={col.id}
-                column={col}
-                tasks={getTasksForColumn(col.id)}
-                onSelectTask={handleSelectTask}
-                onMoveStatus={handleMoveStatus}
-                onAddTask={handleOpenCreate}
-                transitions={col.transitions}
-              />
+              <div key={col.id} className="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-center flex-1">
+                <KanbanColumn
+                  column={col}
+                  tasks={getTasksForColumn(col.id)}
+                  onSelectTask={handleSelectTask}
+                  onMoveStatus={handleMoveStatus}
+                  onAddTask={handleOpenCreate}
+                  transitions={col.transitions}
+                />
+              </div>
             ))}
           </div>
         )}

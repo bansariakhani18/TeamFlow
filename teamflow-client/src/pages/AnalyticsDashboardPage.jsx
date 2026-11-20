@@ -267,32 +267,32 @@ export const AnalyticsDashboardPage = () => {
         </div>
 
         {/* Top Header Banner */}
-        <section className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-sm mb-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="flex-1">
+        <section className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 border border-stone-200/80 shadow-sm mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-[#E8F2EC] text-[#2D5A40] rounded-full border border-[#4E8765]/20">
+                <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-[#E8F2EC] text-[#2D5A40] rounded-full border border-[#4E8765]/20 shrink-0">
                   Module 4 &bull; Analytics & Insights
                 </span>
                 {isOwner && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 shrink-0">
                     <ShieldCheck className="w-3 h-3 text-[#4E8765]" />
                     Project Owner
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1F2937] tracking-tight mb-2">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#1F2937] tracking-tight mb-2 break-words [overflow-wrap:anywhere]">
                 {projectInfo.name || 'Workspace Analytics'}
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed break-words [overflow-wrap:anywhere]">
                 Comprehensive performance metrics, task completion rates, team workload allocation,
                 and overdue monitoring.
               </p>
             </div>
 
             {/* Primary Action Button: Export CSV */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={fetchAnalytics}
                 disabled={loading}
@@ -305,7 +305,7 @@ export const AnalyticsDashboardPage = () => {
               <button
                 onClick={handleExportCSV}
                 disabled={isExporting || loading || summary.totalTasks === 0}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isExporting ? (
                   <>
@@ -624,9 +624,9 @@ export const AnalyticsDashboardPage = () => {
                 </div>
 
                 {/* Priority Overview Sub-panel */}
-                <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                <div className="mt-6 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
                   <span className="font-semibold text-stone-600">Priority Breakdown:</span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2 py-0.5 rounded bg-[#FFE5D9] text-[#D97767] font-semibold">
                       Urgent: {summary.byPriority?.urgent || 0}
                     </span>
@@ -728,7 +728,7 @@ export const AnalyticsDashboardPage = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-400 flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-400 flex flex-wrap items-center justify-between gap-1">
                   <span>Balanced distribution prevents team burnout</span>
                   <span className="text-[#4E8765] font-semibold">Active Pipeline</span>
                 </div>

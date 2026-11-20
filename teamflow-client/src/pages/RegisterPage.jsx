@@ -68,25 +68,25 @@ export const RegisterPage = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#F4F3EF] flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans selection:bg-[#E8F2EC] selection:text-[#2D5A40]">
+    <main className="min-h-screen bg-[#F4F3EF] flex items-center justify-center p-3 sm:p-6 lg:p-10 font-sans selection:bg-[#E8F2EC] selection:text-[#2D5A40] overflow-x-hidden">
       {/* Master Shell Container */}
       <div className="w-full max-w-5xl bg-white rounded-3xl border border-stone-200/80 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
         
         {/* ======================================================== */}
         {/* LEFT HERO HALF (FLUSH PHOTO WITH TYPOGRAPHY OVERLAY)     */}
         {/* ======================================================== */}
-        <div className="lg:col-span-6 relative flex flex-col justify-end overflow-hidden min-h-[320px] lg:min-h-full">
+        <div className="hidden sm:flex lg:col-span-6 relative flex-col justify-end overflow-hidden min-h-[320px] lg:min-h-full">
           <AuthHeroIllustration />
         </div>
 
         {/* ======================================================== */}
         {/* RIGHT FORM HALF (CLEAN INTEGRATED AUTH FORM)             */}
         {/* ======================================================== */}
-        <div className="lg:col-span-6 p-8 lg:p-12 flex flex-col justify-center bg-white">
+        <div className="lg:col-span-6 p-5 sm:p-8 lg:p-12 flex flex-col justify-center bg-white">
           
           {/* Top Branding Bar */}
-          <div className="flex items-center justify-between pb-6 border-b border-stone-200/70 mb-5">
-            <BrandLogo className="h-8 w-8" />
+          <div className="flex items-center justify-between pb-5 sm:pb-6 border-b border-stone-200/70 mb-5">
+            <BrandLogo className="h-7 w-7 sm:h-8 sm:w-8" />
 
             <div className="inline-flex p-1 bg-stone-100 rounded-xl border border-stone-200/60">
               <Link

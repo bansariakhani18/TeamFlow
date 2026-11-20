@@ -19,12 +19,12 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full border-t-2 border-t-[#4E8765] border-b border-stone-200/80 bg-white/95 backdrop-blur-md shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between h-16">
           {/* Brand Logo & Name */}
-          <div className="flex items-center gap-8">
-            <Link to="/projects" className="flex items-center group">
-              <BrandLogo className="h-8 w-8" />
+          <div className="flex items-center gap-2 sm:gap-8 min-w-0">
+            <Link to="/projects" className="flex items-center group shrink-0">
+              <BrandLogo className="h-7 w-7 sm:h-8 sm:w-8" />
             </Link>
 
             {/* Nav Links */}
@@ -68,10 +68,10 @@ export const Navbar = () => {
           </div>
 
           {/* User Info & Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {isAuthenticated ? (
               <>
-                <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-stone-100/80 border border-stone-200/70">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1.5 rounded-xl bg-stone-100/80 border border-stone-200/70">
                   <div className="w-6 h-6 rounded-lg bg-[#1F2937] text-white flex items-center justify-center text-xs font-bold uppercase shrink-0">
                     {user?.name ? user.name.charAt(0) : <UserIcon className="w-3.5 h-3.5" />}
                   </div>
@@ -87,7 +87,7 @@ export const Navbar = () => {
 
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-stone-600 hover:text-[#D97767] hover:bg-[#FFE5D9]/50 border border-transparent hover:border-[#D97767]/30 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-stone-600 hover:text-[#D97767] hover:bg-[#FFE5D9]/50 border border-transparent hover:border-[#D97767]/30 transition shrink-0"
                   title="Log out of TeamFlow"
                 >
                   <LogOut className="w-3.5 h-3.5" />

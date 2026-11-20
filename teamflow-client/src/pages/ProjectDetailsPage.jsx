@@ -283,20 +283,20 @@ export const ProjectDetailsPage = () => {
                 )}
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight text-[#1F2937] mb-2">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#1F2937] mb-2 break-words [overflow-wrap:anywhere]">
                 {project.name}
               </h1>
 
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-3xl whitespace-pre-line">
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-3xl whitespace-pre-line break-words [overflow-wrap:anywhere]">
                 {project.description || 'No description provided for this workspace.'}
               </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <Link
                 to={`/projects/${projectId}/board`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition shadow-xs"
+                className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition shadow-xs"
               >
                 <Kanban className="w-3.5 h-3.5 text-[#4E8765]" />
                 Kanban
@@ -304,7 +304,7 @@ export const ProjectDetailsPage = () => {
 
               <Link
                 to={`/projects/${projectId}/dashboard`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#E8F2EC] text-[#2D5A40] border border-[#4E8765]/20 hover:bg-[#d8e9de] transition shadow-xs"
+                className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#E8F2EC] text-[#2D5A40] border border-[#4E8765]/20 hover:bg-[#d8e9de] transition shadow-xs"
               >
                 <BarChart3 className="w-3.5 h-3.5 text-[#4E8765]" />
                 Analytics
@@ -314,7 +314,7 @@ export const ProjectDetailsPage = () => {
                 <>
                   <button
                     onClick={() => setIsEditModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition shadow-sm"
+                    className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition shadow-sm"
                   >
                     <Edit3 className="w-3.5 h-3.5 text-stone-500" />
                     Edit
@@ -322,7 +322,7 @@ export const ProjectDetailsPage = () => {
 
                   <button
                     onClick={() => setIsAddMemberModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition"
+                    className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     Add Member
@@ -330,7 +330,7 @@ export const ProjectDetailsPage = () => {
 
                   <button
                     onClick={() => setIsDeleteProjectOpen(true)}
-                    className="inline-flex items-center p-1.5 rounded-xl text-[#D97767] hover:bg-[#FFE5D9]/50 border border-transparent hover:border-[#D97767]/30 transition"
+                    className="inline-flex justify-center items-center p-1.5 rounded-xl text-[#D97767] hover:bg-[#FFE5D9]/50 border border-transparent hover:border-[#D97767]/30 transition"
                     title="Delete Workspace"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -345,7 +345,7 @@ export const ProjectDetailsPage = () => {
                       isSelf: true,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-[#D97767] border border-[#FBC4B8] hover:bg-[#FFE5D9]/50 transition"
+                  className="flex-1 sm:flex-initial inline-flex justify-center items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-[#D97767] border border-[#FBC4B8] hover:bg-[#FFE5D9]/50 transition"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   Leave Workspace
@@ -395,31 +395,31 @@ export const ProjectDetailsPage = () => {
               return (
                 <div
                   key={memberId}
-                  className="flex items-center justify-between p-4 rounded-xl bg-stone-50/70 border border-stone-200/70"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-stone-50/70 border border-stone-200/70"
                 >
-                  <div className="flex items-center gap-3 overflow-hidden">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-[#1F2937] text-white flex items-center justify-center font-bold text-xs shrink-0 uppercase select-none">
                       {memberUser.name ? memberUser.name.charAt(0) : <User className="w-4 h-4" />}
                     </div>
 
-                    <div className="truncate">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs sm:text-sm font-semibold text-[#1F2937] truncate">
                           {memberUser.name || 'Unknown User'}
                         </span>
                         {isCurrentUser && (
-                          <span className="text-[10px] font-semibold text-stone-400">
+                          <span className="text-[10px] font-semibold text-stone-400 shrink-0">
                             (You)
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] text-stone-500 truncate block">
+                      <span className="text-[11px] text-stone-500 truncate block break-words [overflow-wrap:anywhere]" title={memberUser.email}>
                         {memberUser.email || 'No email provided'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                  <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-200/50">
                     {isMemberOwner ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-800 border border-stone-200">
                         <ShieldCheck className="w-3 h-3" />

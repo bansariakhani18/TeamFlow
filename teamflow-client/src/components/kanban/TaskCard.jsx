@@ -46,11 +46,11 @@ export const TaskCard = ({
 
       {/* Task Title */}
       <div>
-        <h4 className="text-sm font-semibold text-stone-800 group-hover:text-[#4E8765] transition-colors line-clamp-2 leading-snug">
+        <h4 className="text-sm font-semibold text-stone-800 group-hover:text-[#4E8765] transition-colors line-clamp-2 leading-snug break-words [overflow-wrap:anywhere]">
           {task.title}
         </h4>
         {task.description && (
-          <p className="mt-1 text-xs text-stone-500 line-clamp-2 leading-relaxed">
+          <p className="mt-1 text-xs text-stone-500 line-clamp-2 leading-relaxed break-words [overflow-wrap:anywhere]">
             {task.description}
           </p>
         )}

@@ -169,7 +169,7 @@ export const ProjectsPage = () => {
         {/* Header Section */}
         <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#1F2937] break-words [overflow-wrap:anywhere]">
               Workspaces & Projects
             </h1>
             <p className="text-xs sm:text-sm text-stone-500 mt-1">
@@ -179,7 +179,7 @@ export const ProjectsPage = () => {
 
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#4E8765]"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm text-white bg-[#4E8765] hover:bg-[#3B6B50] shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-[#4E8765] w-full sm:w-auto"
           >
             <Plus className="w-4 h-4" />
             New Workspace
@@ -282,11 +282,11 @@ export const ProjectsPage = () => {
                         </span>
                       </div>
 
-                      <h2 className="text-base font-bold text-[#1F2937] hover:text-[#4E8765] transition-colors line-clamp-1 mb-1.5">
-                        <Link to={`/projects/${project._id}`}>{project.name}</Link>
+                      <h2 className="text-base font-bold text-[#1F2937] hover:text-[#4E8765] transition-colors line-clamp-1 mb-1.5 break-words [overflow-wrap:anywhere]">
+                        <Link to={`/projects/${project._id}`} className="break-words [overflow-wrap:anywhere]">{project.name}</Link>
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-stone-500 line-clamp-2 min-h-[2.5rem] mb-4 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-stone-500 line-clamp-2 min-h-[2.5rem] mb-4 leading-relaxed break-words [overflow-wrap:anywhere]">
                         {project.description || 'No description provided.'}
                       </p>
                     </div>
