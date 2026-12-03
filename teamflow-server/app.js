@@ -41,7 +41,11 @@ app.use(requestLogger);
 app.use('/public', express.static('public'));
 app.use(express.static('public'));
 
-// Health check endpoint
+// Health check endpoints
+app.get('/', (req, res) => {
+  res.status(200).json({ success: true, message: 'TeamFlow API is running' });
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({ success: true, message: 'OK' });
 });
