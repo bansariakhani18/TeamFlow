@@ -37,7 +37,7 @@ const allowedOrigins = Array.from(
 );
 
 const isVercelOrigin = (origin) =>
-  /^https:\/\/[a-z0-9-]+(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(origin);
+  /^https:\/\/[^/]+\.vercel\.app$/i.test(origin);
 
 const corsOptions = {
   origin: (origin, callback) => {
@@ -74,8 +74,17 @@ app.get('/', (req, res) => {
   res.status(200).json({ success: true, message: 'TeamFlow API is running' });
 });
 
-app.get('/api/health', (req, res) => {
-  res.status(200).json({ success: true, message: 'OK' });
+app.get('/api/health', async (req, res) => {
+  try {
+    await connectDB();
+    res.status(200).json({ success: true, message: 'OK', db: 'connected' });
+  } catch (error) {
+    res.status(503).json({
+      success: false,
+      message: 'API running, but database connection failed',
+      error: error.message,
+    });
+  }
 });
 
 // Ensure MongoDB connection in serverless environments before handling API routes
