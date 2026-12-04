@@ -19,45 +19,43 @@ const connectDB = async () => {
     return cached.conn;
   }
 
+  if (cached.promise) {
+    return cached.promise;
+  }
+
   const primaryUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/teamflow';
   const isServerless = Boolean(process.env.VERCEL);
 
-  if (!cached.promise) {
-    cached.promise = mongoose.connect(primaryUri).then((conn) => {
+  cached.promise = (async () => {
+    try {
+      const conn = await mongoose.connect(primaryUri);
+      cached.conn = conn;
       console.log(`MongoDB Connected: ${conn.connection.host}:${conn.connection.port || '27017'}/${conn.connection.name}`);
       return conn;
-    });
-  }
-
-  try {
-    cached.conn = await cached.promise;
-    return cached.conn;
-  } catch (error) {
-    cached.promise = null;
-    console.warn(`Primary MongoDB connection notice: ${error.message}`);
-    // If remote connection fails locally, fall back to local MongoDB outside serverless/production
-    if (
-      !isServerless &&
-      process.env.NODE_ENV !== 'production' &&
-      !primaryUri.includes('127.0.0.1') &&
-      !primaryUri.includes('localhost')
-    ) {
-      console.log('Attempting local MongoDB connection (mongodb://127.0.0.1:27017/teamflow)...');
-      try {
+    } catch (error) {
+      console.warn(`Primary MongoDB connection notice: ${error.message}`);
+      // Fallback to local MongoDB only outside Vercel/production
+      if (
+        !isServerless &&
+        process.env.NODE_ENV !== 'production' &&
+        !primaryUri.includes('127.0.0.1') &&
+        !primaryUri.includes('localhost')
+      ) {
+        console.log('Attempting local MongoDB connection (mongodb://127.0.0.1:27017/teamflow)...');
         const localConn = await mongoose.connect('mongodb://127.0.0.1:27017/teamflow');
         cached.conn = localConn;
         console.log(`MongoDB Connected (local instance): ${localConn.connection.host}/${localConn.connection.name}`);
         return localConn;
-      } catch (localErr) {
-        console.error(`MongoDB connection error: ${localErr.message}`);
+      }
+      throw error;
+    } finally {
+      if (mongoose.connection.readyState !== 1) {
+        cached.promise = null;
       }
     }
+  })();
 
-    if (isServerless) {
-      throw error;
-    }
-    process.exit(1);
-  }
+  return cached.promise;
 };
 
 export default connectDB;

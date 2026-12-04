@@ -14,7 +14,7 @@ import connectDB from './config/db.js';
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB and start server
+// Connect to MongoDB and start server when running outside Vercel serverless
 const startServer = async () => {
   try {
     await connectDB();
@@ -27,4 +27,8 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;

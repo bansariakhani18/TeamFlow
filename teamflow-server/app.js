@@ -1,6 +1,9 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
+import connectDB from './config/db.js';
 import requestLogger from './middleware/requestLogger.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
@@ -11,25 +14,49 @@ import commentRoutes from './routes/commentRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 
-// CORS configuration
-const allowedOrigins = [
-  process.env.CLIENT_URL || 'http://localhost:5173',
-  'http://localhost:5173',
-];
+// CORS configuration: allow local dev, configured CLIENT_URL(s), and Vercel frontend deployments
+const normalizeOrigin = (url) => url.trim().replace(/\/+$/, '');
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(null, true);
-    },
-    credentials: true,
-  })
+const envOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean)
+  .map(normalizeOrigin);
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...envOrigins,
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+  ])
 );
+
+const isVercelOrigin = (origin) =>
+  /^https:\/\/[a-z0-9-]+(?:-[a-z0-9-]+)*\.vercel\.app$/i.test(origin);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin) {
+      return callback(null, true);
+    }
+    const normalized = normalizeOrigin(origin);
+    if (allowedOrigins.includes(normalized) || isVercelOrigin(normalized)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -38,16 +65,27 @@ app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
 // Static assets
-app.use('/public', express.static('public'));
-app.use(express.static('public'));
+const publicDir = path.join(__dirname, 'public');
+app.use('/public', express.static(publicDir));
+app.use(express.static(publicDir));
 
-// Health check endpoints
+// Root & health check endpoints
 app.get('/', (req, res) => {
   res.status(200).json({ success: true, message: 'TeamFlow API is running' });
 });
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ success: true, message: 'OK' });
+});
+
+// Ensure MongoDB connection in serverless environments before handling API routes
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Mount API routes
