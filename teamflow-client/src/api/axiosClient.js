@@ -1,7 +1,23 @@
 import axios from 'axios';
 
+const PRODUCTION_API_URL = 'https://teamflow-ygj0.onrender.com/api';
+const LOCAL_API_URL = 'http://localhost:5000/api';
+
 const resolveApiBaseUrl = () => {
-  const raw = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
+  const envUrl = (
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    ''
+  ).trim();
+
+  const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(envUrl);
+  let raw = envUrl;
+
+  if (!raw || (import.meta.env.PROD && isLocalhost)) {
+    raw = import.meta.env.PROD ? PRODUCTION_API_URL : LOCAL_API_URL;
+  }
+
+  raw = raw.replace(/\/+$/, '');
   return raw.endsWith('/api') ? raw : `${raw}/api`;
 };
 
