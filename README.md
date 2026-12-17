@@ -15,7 +15,7 @@
 
 **Try TeamFlow:** [https://team-flow-three-cyan.vercel.app/login](https://team-flow-three-cyan.vercel.app/login)
 
-Open the deployed application to explore the TeamFlow interface. Availability of features may depend on the current deployment and completed modules.
+Open the deployed application to explore the TeamFlow interface.
 
 ---
 ## Academic Context & Module Ownership
