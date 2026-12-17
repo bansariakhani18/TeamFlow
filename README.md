@@ -11,7 +11,13 @@
 > **TeamFlow** is a modern, enterprise-grade collaborative task and workspace management platform designed for cross-functional product, design, and engineering teams. Built on a decoupled MERN architecture with an executive pastel design system, TeamFlow provides fluid workspace partitioning, role-based access control, real-time audit logging, and team velocity tracking.
 
 ---
+## Live Demo
 
+**Try TeamFlow:** [https://team-flow-three-cyan.vercel.app/login](https://team-flow-three-cyan.vercel.app/login)
+
+Open the deployed application to explore the TeamFlow interface. Availability of features may depend on the current deployment and completed modules.
+
+---
 ## Academic Context & Module Ownership
 
 Developed as part of **IT645 — Web and Mobile Development (MERN Stack)** at **Dhirubhai Ambani University (DA-IICT)**.
